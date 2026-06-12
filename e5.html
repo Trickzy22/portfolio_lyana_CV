@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epreuve E5 - Lyana RAMANANARIVO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="background-bubbles">
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+        <div class="bg-bubble"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo">Lyana<span>.</span></div>
+        <nav class="nav">
+            <a href="index.html#home" class="nav-link">Accueil</a>
+            <a href="index.html#cv" class="nav-link">CV</a>
+            <a href="index.html#tps" class="nav-link">TPs</a>
+            <a href="index.html#bts" class="nav-link">BTS SIO</a>
+            <a href="index.html#formations" class="nav-link">Formations</a>
+            <a href="index.html#certifications" class="nav-link">Certifs</a>
+            <a href="e5.html" class="nav-link active">E5</a>
+            <a href="e6.html" class="nav-link">E6</a>
+            <a href="veille.html" class="nav-link">Veille</a>
+        </nav>
+    </header>
+
+    <div class="main">
+
+        <section class="page-section" style="padding-top: 8rem; min-height: 40vh;">
+            <div class="hero-content" style="opacity: 1; transform: none; text-align: center;">
+                <span class="hero-badge">BTS SIO SISR</span>
+                <h1 class="hero-title" style="font-size: 3.5rem;">Epreuve E5</h1>
+                <p class="hero-subtitle">
+                    Production et fourniture de services informatiques.
+                </p>
+            </div>
+        </section>
+
+        <!-- E5 -->
+        <section id="e5" class="page-section">
+            <div class="bubbles-container">
+                <!-- TP E5 1 -->
+                <div class="bubble-card w-medium feature-card">
+                    <div class="card-icon">🌐</div>
+                    <div class="card-header-group">
+                        <div class="card-title">Switch Cisco L3 & Routage inter-VLAN</div>
+                    </div>
+                    <p class="card-content">Configuration d'un switch Cisco niveau 3 pour le routage inter-VLAN avec
+                        segmentation réseau et tests de connectivité.</p>
+                    <a href="switch-cisco-l3.pdf" target="_blank" class="btn-card-action">📄 Voir le rapport
+                        (PDF)</a>
+                </div>
+
+                <!-- TP E5 2 -->
+                <div class="bubble-card w-medium feature-card">
+                    <div class="card-icon">🔌</div>
+                    <div class="card-header-group">
+                        <div class="card-title">Architecture Hybride LAN/WAN</div>
+                    </div>
+                    <p class="card-content">Conception et configuration d'un réseau complet avec routage inter-VLAN, NAT
+                        et services DHCP.</p>
+                    <a href="rapport-lan-wan.pdf" target="_blank" class="btn-card-action">📄 Voir le rapport
+                        (PDF)</a>
+                </div>
+
+                <!-- TP E5 3 -->
+                <div class="bubble-card w-medium feature-card">
+                    <div class="card-icon">🔒</div>
+                    <div class="card-header-group">
+                        <div class="card-title">Rapport Technique d'Infrastructure</div>
+                    </div>
+                    <p class="card-content">Analyse et sécurisation d'une infrastructure réseau : audit de sécurité,
+                        gestion des vulnérabilités et mise en place de politiques de sécurité.</p>
+                    <a href="INFOSEC.pdf" target="_blank" class="btn-card-action">📄 Voir le rapport
+                        (PDF)</a>
+                </div>
+
+                <!-- TP E5 4 -->
+                <div class="bubble-card w-medium feature-card">
+                    <div class="card-icon">📊</div>
+                    <div class="card-header-group">
+                        <div class="card-title">Tableau de synthèse</div>
+                    </div>
+                    <p class="card-content">Tableau récapitulatif des compétences et réalisations techniques
+                        développées tout au long de la formation BTS SIO SISR.</p>
+                    <div style="display: flex; flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;">
+                        <a href="tableau-lyana-ramananarivo.xlsx" download class="btn-card-action" style="font-size: 0.75rem; white-space: nowrap;">⬇️ Télécharger (Excel)</a>
+                        <a href="tableau.pdf" target="_blank" class="btn-card-action" style="font-size: 0.75rem; white-space: nowrap;">📄 Voir (PDF)</a>
+                    </div>
+                </div>
+
+                <!-- TP E5 5 -->
+                <div class="bubble-card w-medium feature-card">
+                    <div class="card-icon">🖥️</div>
+                    <div class="card-header-group">
+                        <div class="card-title">Promox VE – Virtualisation</div>
+                    </div>
+                    <p class="card-content">Installation et configuration de Proxmox VE pour la gestion de machines
+                        virtuelles et de conteneurs LXC dans un environnement d'infrastructure.</p>
+                    <a href="promox.pdf" target="_blank" class="btn-card-action">📄 Voir le rapport (PDF)</a>
+                </div>
+            </div>
+
+            <div class="bubbles-container">
+                <div class="bubble-card w-large" style="margin-top: 2rem;">
+                    <h3 class="card-title">Objectifs de l'épreuve</h3>
+                    <p class="card-content">
+                        Cette épreuve vise à valider les compétences techniques acquises lors de la formation et des
+                        périodes en entreprise.
+                        Elle repose sur la réalisation de projets techniques documentés, démontrant la capacité à
+                        concevoir, gérer et administrer des solutions d'infrastructure.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <p>Lyana RAMANANARIVO · Portfolio 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
