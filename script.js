@@ -68,47 +68,49 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-// GESTION DU FLUX RSS GOOGLE ALERTS
+// FLUX D'ACTUALITÉS DE LA VEILLE
+// Les articles sont dans veille.json, mis à jour chaque jour par GitHub Actions
+// (scripts/maj_veille.py). Le fichier est sur le même site : pas de souci de CORS.
+function echapper(texte) {
+    return String(texte ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 async function fetchRSS() {
     const rssContainer = document.getElementById('rss-feed-container');
     if (!rssContainer) return;
 
-    // URL du flux RSS Google Alerts (L'utilisateur devra coller la sienne ici)
-    // Pour l'instant, on utilise un mot-clé générique Wi-Fi 7 si non configuré
-    const googleAlertsRSS = "https://www.google.fr/alerts/feeds/04241121630723426916/16198618668865047737"; // Exemple
-    const apiKey = "00000000000000000000000000000000"; // Pas forcément nécessaire pour de petits volumes
-
-    // Utilisation de rss2json pour transformer le XML en JSON et éviter les erreurs CORS
-    const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(googleAlertsRSS)}`;
-
     try {
-        const response = await fetch(apiUrl);
+        const response = await fetch('veille.json', { cache: 'no-cache' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
+        const articles = Array.isArray(data.articles) ? data.articles : [];
 
-        if (data.status === 'ok') {
-            let html = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
-            if (data.items.length === 0) {
-                html = "<p style='color: #666;'>Aucune alerte récente trouvée. Google Alerts enverra des actus dès qu'elles seront publiées.</p>";
-            } else {
-                data.items.slice(0, 5).forEach(item => {
-                    html += `
-                        <div style="background: #fff; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; border-left: 4px solid var(--primary-color);">
-                            <h5 style="margin: 0 0 0.5rem 0; color: #333;">${item.title}</h5>
-                            <p style="font-size: 0.85rem; color: #666; margin-bottom: 0.5rem;">${item.description.replace(/<[^>]*>?/gm, '').substring(0, 150)}...</p>
-                            <a href="${item.link}" target="_blank" style="font-size: 0.8rem; color: var(--primary-color); font-weight: bold; text-decoration: none;">Lire l'article →</a>
-                        </div>
-                    `;
-                });
-            }
-            html += '</div>';
-            rssContainer.innerHTML = html;
-        } else {
-            console.error("Détails API RSS:", data.message);
-            rssContainer.innerHTML = `<p style='color: #d93025;'>Erreur : ${data.message || "Le flux est vide ou inaccessible"}.</p><p style='font-size:0.8rem;'>Vérifiez que vous avez bien copié TOUT le lien de l'icône orange.</p>`;
+        if (articles.length === 0) {
+            rssContainer.innerHTML = "<p style='color: #666;'>Aucune actualité pour le moment. La liste se met à jour automatiquement chaque jour.</p>";
+            return;
         }
+
+        let html = '<div style="display: flex; flex-direction: column; gap: 1rem;">';
+        articles.forEach(item => {
+            const lien = /^https?:\/\//.test(item.lien || '') ? item.lien : '#';
+            const date = item.date ? new Date(item.date).toLocaleDateString('fr-FR') : '';
+            const infos = [item.source, date].filter(Boolean).map(echapper).join(' · ');
+            html += `
+                <div style="background: #fff; border: 1px solid #ddd; padding: 1rem; border-radius: 6px; border-left: 4px solid var(--primary-color);">
+                    <h5 style="margin: 0 0 0.5rem 0; color: #333;">${echapper(item.titre)}</h5>
+                    ${infos ? `<p style="font-size: 0.8rem; color: #888; margin-bottom: 0.5rem;">${infos}</p>` : ''}
+                    <a href="${echapper(lien)}" target="_blank" rel="noopener" style="font-size: 0.8rem; color: var(--primary-color); font-weight: bold; text-decoration: none;">Lire l'article →</a>
+                </div>
+            `;
+        });
+        html += '</div>';
+        if (data.mis_a_jour) {
+            html += `<p style="font-size: 0.75rem; color: #999; margin-top: 1rem;">Mis à jour le ${echapper(new Date(data.mis_a_jour).toLocaleDateString('fr-FR'))}</p>`;
+        }
+        rssContainer.innerHTML = html;
     } catch (error) {
-        rssContainer.innerHTML = "<p style='color: #666;'>⚠️ Impossible de charger le flux en direct pour le moment. Vérifiez votre connexion.</p>";
-        console.error("Erreur RSS:", error);
+        rssContainer.innerHTML = "<p style='color: #666;'>Le flux d'actualités n'est pas disponible pour le moment.</p>";
+        console.error("Erreur veille :", error);
     }
 }
 
