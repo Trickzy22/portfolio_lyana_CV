@@ -1,4 +1,61 @@
 {
-  "mis_a_jour": null,
-  "articles": []
+  "mis_a_jour": "2026-12-04T10:32:39+00:00",
+  "articles": [
+    {
+      "titre": "ASRock Z990 Nova WiFi : teaser pour Intel Nova Lake - HardwareCooking",
+      "lien": "https://www.hardwarecooking.fr/asrock-z990-nova-wifi-nova-lake/",
+      "source": "",
+      "date": "2026-12-04T10:32:39+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "La Box 10 en Wi-Fi 7 arrive chez RED à 24,99 € sans engagement, 144 € de moins par an ...",
+      "lien": "https://www.echosdunet.net/operateurs/actualites/red-by-sfr-box-10-wifi-7-24-99-euros-sans-engagement-decembre-2026",
+      "source": "",
+      "date": "2026-12-04T07:54:41+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "Gigabyte BRIX : le Wi-Fi 7 débarque sur les mini-PC Intel Wildcat Lake de seulement 0,47 litre",
+      "lien": "https://www.planet-sansfil.com/informatique/ordinateur/gigabyte-brix-mini-pc-wifi-7-intel-wildcat-lake/",
+      "source": "",
+      "date": "2026-12-04T07:42:06+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "Starlink ou Nordnet : prix, débits et offres satellite en 2026 - Ariase",
+      "lien": "https://www.ariase.com/box/actualite/starlink-ou-nordnet-quel-fournisseur-propose-l-offre-internet-par-satellite-la-moins-chere",
+      "source": "",
+      "date": "2026-12-04T05:40:02+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "Box Wi-Fi 7 à 24,99 € : RED, Free ou B&YOU ? - Ariase",
+      "lien": "https://www.ariase.com/box/actualite/red-defie-free-et-bouygues-avec-sa-box-wi-fi-7-a-24-99-mois-qui-remporte-le-match",
+      "source": "",
+      "date": "2026-12-04T05:27:58+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "Cette tablette tactile présente le meilleur rapport qualité / prix de notre comparatif",
+      "lien": "https://www.lesnumeriques.com/tablette-tactile/cette-tablette-tactile-presente-le-meilleur-rapport-qualite-prix-de-notre-comparatif-n269197.html",
+      "source": "",
+      "date": "2026-12-03T21:24:07+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "HATOR Phoenix 3 Wireless : Bluetooth 6.0, audio Hi-Res et ANC pour un casque gaming à ...",
+      "lien": "https://www.planet-sansfil.com/audio-video/hator-phoenix-3-wireless-casque-gaming-bluetooth-6-anc/",
+      "source": "",
+      "date": "2026-12-03T19:19:50+00:00",
+      "resume": ""
+    },
+    {
+      "titre": "Test HP OmniBook Ultra 16 : une machine de guerre pour la création et l'IA qui reste ...",
+      "lien": "https://www.lesnumeriques.com/ordinateur-portable/hp-omnibook-ultra-16-rtx-spark-20c-p78986/test.html",
+      "source": "",
+      "date": "2026-12-03T16:04:27+00:00",
+      "resume": ""
+    }
+  ]
 }

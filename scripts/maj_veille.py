@@ -15,7 +15,7 @@ from pathlib import Path
 # Flux à lire : l'adresse RSS de l'alerte Google Alerts (icône orange).
 # Doit être la même que GOOGLE_ALERTS_RSS dans script.js.
 FLUX = [
-    "https://www.google.com/alerts/feeds/01545327521995142841/7881630486630332967",
+    "https://www.google.com/alerts/feeds/01545327521995142841/13883230391714116842",
 ]
 NB_ARTICLES = 8
 SORTIE = Path(__file__).resolve().parent.parent / "veille.json"

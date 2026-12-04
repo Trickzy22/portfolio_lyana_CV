@@ -69,9 +69,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 // FLUX D'ACTUALITÉS DE LA VEILLE (Google Alerts)
-// 1. On lit veille.json (mis à jour chaque jour par GitHub Actions, scripts/maj_veille.py).
-// 2. S'il est vide ou absent, on lit l'alerte en direct via rss2json.
-const GOOGLE_ALERTS_RSS = "https://www.google.com/alerts/feeds/01545327521995142841/7881630486630332967"; // adresse de l'icône RSS orange de l'alerte
+// 1. On lit l'alerte en direct via rss2json.
+// 2. Si ça échoue, on affiche veille.json (copie mise à jour par GitHub Actions, scripts/maj_veille.py).
+const GOOGLE_ALERTS_RSS = "https://www.google.com/alerts/feeds/01545327521995142841/13883230391714116842"; // adresse de l'icône RSS orange de l'alerte
 
 function echapper(texte) {
     return String(texte ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -119,10 +119,11 @@ async function fetchRSS() {
     const rssContainer = document.getElementById('rss-feed-container');
     if (!rssContainer) return;
 
+    // D'abord l'alerte en direct ; si ça échoue, la dernière copie enregistrée dans veille.json
     let resultat = { articles: [] };
-    try { resultat = await articlesDuFichier(); } catch (e) { console.error('veille.json :', e); }
+    try { resultat = await articlesEnDirect(); } catch (e) { console.error('Google Alerts :', e); }
     if (resultat.articles.length === 0) {
-        try { resultat = await articlesEnDirect(); } catch (e) { console.error('Google Alerts :', e); }
+        try { resultat = await articlesDuFichier(); } catch (e) { console.error('veille.json :', e); }
     }
 
     const articles = resultat.articles.slice(0, 8);
